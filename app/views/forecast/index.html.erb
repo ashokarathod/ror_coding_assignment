@@ -1,0 +1,166 @@
+<% theme_class = @weather_result ? weather_theme_class(@weather_result[:forecast][:current][:weather_code]) : "weather-default" %>
+
+<div class="weather-app-container <%= theme_class %>">
+  <div class="weather-glass-wrapper">
+    
+    <!-- App Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <i data-lucide="cloud-lightning" class="logo-icon"></i>
+        <h1>Skyline Forecast</h1>
+      </div>
+      <p class="subtitle">Enter any location to retrieve a detailed 7-day weather forecast</p>
+    </header>
+
+    <!-- Search Section -->
+    <section class="search-section">
+      <%= form_with url: root_path, method: :get, local: true, class: "search-form" do |f| %>
+        <div class="search-input-wrapper">
+          <i data-lucide="map-pin" class="search-pin-icon"></i>
+          <%= f.text_field :address, 
+                           value: @address, 
+                           placeholder: "Street address, city, or zip code...", 
+                           class: "search-input", 
+                           required: true,
+                           autocomplete: "off",
+                           id: "address-search-field" %>
+          <% if @address.present? %>
+            <%= link_to root_path, class: "clear-search-btn", title: "Clear search" do %>
+              <i data-lucide="x"></i>
+            <% end %>
+          <% end %>
+        </div>
+        <%= f.submit "Get Forecast", class: "search-submit-btn" %>
+      <% end %>
+    </section>
+
+    <!-- Alert / Error Messages -->
+    <% if flash[:alert] %>
+      <div class="alert-box error-alert animate-fade-in" id="error-alert-box">
+        <i data-lucide="alert-circle" class="alert-icon"></i>
+        <div class="alert-message"><%= flash[:alert] %></div>
+      </div>
+    <% end %>
+
+    <% if @weather_result %>
+      <% current = @weather_result[:forecast][:current] %>
+      <% today = @weather_result[:forecast][:today] %>
+      <% extended = @weather_result[:forecast][:extended] %>
+
+      <!-- Main Forecast Dashboard -->
+      <main class="dashboard-grid animate-fade-in">
+        
+        <!-- Left Panel: Current Weather -->
+        <section class="current-weather-panel">
+          <div class="location-header">
+            <h2 class="resolved-address"><%= @weather_result[:resolved_address] %></h2>
+            
+            <!-- Cache Indicator -->
+            <div class="cache-indicator-wrapper">
+              <% if @weather_result[:from_cache] %>
+                <span class="cache-badge hit animate-pulse" id="cache-indicator-hit">
+                  <i data-lucide="database"></i> Cached (Zip: <%= @weather_result[:zip_code] || "resolved" %>)
+                </span>
+              <% else %>
+                <span class="cache-badge miss" id="cache-indicator-miss">
+                  <i data-lucide="wifi"></i> Live Fetch
+                </span>
+              <% end %>
+            </div>
+          </div>
+
+          <div class="weather-hero">
+            <div class="weather-hero-left">
+              <span class="current-temp"><%= current[:temp] %>°F</span>
+              <span class="condition-label"><%= weather_condition_name(current[:weather_code]) %></span>
+            </div>
+            <div class="weather-hero-right">
+              <i data-lucide="<%= weather_condition_icon(current[:weather_code]) %>" class="hero-weather-icon"></i>
+            </div>
+          </div>
+
+          <!-- Quick Metrics Grid -->
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <i data-lucide="thermometer" class="metric-icon"></i>
+              <div class="metric-info">
+                <span class="metric-title">Feels Like</span>
+                <span class="metric-value"><%= current[:apparent_temp] %>°F</span>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <i data-lucide="arrow-up-down" class="metric-icon"></i>
+              <div class="metric-info">
+                <span class="metric-title">High / Low</span>
+                <span class="metric-value"><%= today[:temp_max] %>° / <%= today[:temp_min] %>°</span>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <i data-lucide="wind" class="metric-icon"></i>
+              <div class="metric-info">
+                <span class="metric-title">Wind Speed</span>
+                <span class="metric-value"><%= current[:wind_speed] %> mph</span>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <i data-lucide="droplet" class="metric-icon"></i>
+              <div class="metric-info">
+                <span class="metric-title">Humidity</span>
+                <span class="metric-value"><%= current[:humidity] %>%</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Panel: Extended 6-Day Forecast -->
+        <section class="extended-forecast-panel">
+          <h3 class="panel-title">Extended Forecast</h3>
+          <div class="extended-forecast-list">
+            <% extended.each do |day| %>
+              <div class="forecast-day-card">
+                <span class="day-name"><%= day[:date].strftime("%a, %b %d") %></span>
+                
+                <div class="day-condition">
+                  <i data-lucide="<%= weather_condition_icon(day[:weather_code]) %>" class="day-icon"></i>
+                  <span class="day-label"><%= weather_condition_name(day[:weather_code]) %></span>
+                </div>
+
+                <div class="day-temps">
+                  <span class="day-max-temp"><%= day[:temp_max] %>°</span>
+                  <span class="temp-separator">/</span>
+                  <span class="day-min-temp"><%= day[:temp_min] %>°</span>
+                </div>
+                
+                <div class="day-precipitation" title="Precipitation Probability">
+                  <i data-lucide="umbrella" class="rain-probability-icon"></i>
+                  <span><%= day[:precipitation_probability] %>%</span>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </section>
+      </main>
+    <% end %>
+
+    <!-- Search History Panel -->
+    <% if @recent_searches.any? %>
+      <section class="recent-searches-section">
+        <h4 class="history-title"><i data-lucide="history" class="history-icon"></i> Recent Locations</h4>
+        <div class="history-chips">
+          <% @recent_searches.each do |search| %>
+            <%= link_to root_path(address: search["address"]), class: "history-chip" do %>
+              <span class="history-address"><%= search["address"] %></span>
+              <% if search["zip_code"].present? %>
+                <span class="history-zip"><%= search["zip_code"] %></span>
+              <% end %>
+            <% end %>
+          <% end %>
+        </div>
+      </section>
+    <% end %>
+
+  </div>
+</div>

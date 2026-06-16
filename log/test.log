@@ -1,0 +1,367 @@
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------------------------------------------
+WeatherServiceTest: test_raises_error_when_address_cannot_be_resolved_by_geocoder
+---------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+----------------------------------------------------------------------------------------------
+WeatherServiceTest: test_falls_back_to_caching_by_rounded_coordinates_when_zip_code_is_missing
+----------------------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------------------------------
+WeatherServiceTest: test_raises_error_when_Weather_API_responds_with_an_error_status
+------------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+--------------------------------------------------------------------------------------------
+WeatherServiceTest: test_successfully_geocodes,_fetches_weather_data,_and_caches_by_zip_code
+--------------------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-----------------------------------------------------------
+WeatherServiceTest: test_raises_error_when_address_is_blank
+-----------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------------------------------
+ForecastControllerTest: test_should_render_flash_alert_when_GeocodingError_is_raised
+------------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------------------------
+ForecastControllerTest: test_should_get_index_with_search_input
+---------------------------------------------------------------
+Started GET "/" for 127.0.0.1 at 2026-06-16 15:22:08 +0530
+Processing by ForecastController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering forecast/index.html.erb within layouts/application
+  Rendered forecast/index.html.erb within layouts/application (Duration: 1.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.0ms | GC: 0.0ms)
+Completed 200 OK in 23ms (Views: 7.8ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.7ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------------------------
+ForecastControllerTest: test_should_render_flash_alert_when_ApiError_is_raised
+------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------------------------------------------------
+ForecastControllerTest: test_should_retrieve_weather_and_show_dashboard_on_valid_search
+---------------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+--------------------------------------------------------------------------------------------
+WeatherServiceTest: test_successfully_geocodes,_fetches_weather_data,_and_caches_by_zip_code
+--------------------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------------------------------
+WeatherServiceTest: test_raises_error_when_Weather_API_responds_with_an_error_status
+------------------------------------------------------------------------------------
+Weather API request failed: Weather API returned response code 500
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-----------------------------------------------------------
+WeatherServiceTest: test_raises_error_when_address_is_blank
+-----------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------------------------------------------
+WeatherServiceTest: test_raises_error_when_address_cannot_be_resolved_by_geocoder
+---------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+----------------------------------------------------------------------------------------------
+WeatherServiceTest: test_falls_back_to_caching_by_rounded_coordinates_when_zip_code_is_missing
+----------------------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------------------------
+ForecastControllerTest: test_should_render_flash_alert_when_ApiError_is_raised
+------------------------------------------------------------------------------
+Started GET "/?address=San+Francisco" for 127.0.0.1 at 2026-06-16 15:24:31 +0530
+Processing by ForecastController#index as HTML
+  Parameters: {"address"=>"San Francisco"}
+  Rendering layout layouts/application.html.erb
+  Rendering forecast/index.html.erb within layouts/application
+  Rendered forecast/index.html.erb within layouts/application (Duration: 0.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.9ms | GC: 0.0ms)
+Completed 200 OK in 10ms (Views: 6.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------------------------------------------------
+ForecastControllerTest: test_should_retrieve_weather_and_show_dashboard_on_valid_search
+---------------------------------------------------------------------------------------
+Started GET "/?address=Mountain+View%2C+CA" for 127.0.0.1 at 2026-06-16 15:24:31 +0530
+Processing by ForecastController#index as HTML
+  Parameters: {"address"=>"Mountain View, CA"}
+  Rendering layout layouts/application.html.erb
+  Rendering forecast/index.html.erb within layouts/application
+  Rendered forecast/index.html.erb within layouts/application (Duration: 0.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.5ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 0.6ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------------------------------
+ForecastControllerTest: test_should_render_flash_alert_when_GeocodingError_is_raised
+------------------------------------------------------------------------------------
+Started GET "/?address=Unknown+Place" for 127.0.0.1 at 2026-06-16 15:24:31 +0530
+Processing by ForecastController#index as HTML
+  Parameters: {"address"=>"Unknown Place"}
+  Rendering layout layouts/application.html.erb
+  Rendering forecast/index.html.erb within layouts/application
+  Rendered forecast/index.html.erb within layouts/application (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.2ms | GC: 0.0ms)
+Completed 200 OK in 0ms (Views: 0.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------------------------
+ForecastControllerTest: test_should_get_index_with_search_input
+---------------------------------------------------------------
+Started GET "/" for 127.0.0.1 at 2026-06-16 15:24:31 +0530
+Processing by ForecastController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering forecast/index.html.erb within layouts/application
+  Rendered forecast/index.html.erb within layouts/application (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.2ms | GC: 0.0ms)
+Completed 200 OK in 0ms (Views: 0.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------------------------
+ForecastControllerTest: test_should_get_index_with_search_input
+---------------------------------------------------------------
+Started GET "/" for 127.0.0.1 at 2026-06-16 15:24:53 +0530
+Processing by ForecastController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering forecast/index.html.erb within layouts/application
+  Rendered forecast/index.html.erb within layouts/application (Duration: 1.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.1ms | GC: 0.0ms)
+Completed 200 OK in 7ms (Views: 3.9ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------------------------------
+ForecastControllerTest: test_should_render_flash_alert_when_GeocodingError_is_raised
+------------------------------------------------------------------------------------
+Started GET "/?address=Unknown+Place" for 127.0.0.1 at 2026-06-16 15:24:53 +0530
+Processing by ForecastController#index as HTML
+  Parameters: {"address"=>"Unknown Place"}
+  Rendering layout layouts/application.html.erb
+  Rendering forecast/index.html.erb within layouts/application
+  Rendered forecast/index.html.erb within layouts/application (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.2ms | GC: 0.0ms)
+Completed 200 OK in 0ms (Views: 0.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------------------------------------------------
+ForecastControllerTest: test_should_retrieve_weather_and_show_dashboard_on_valid_search
+---------------------------------------------------------------------------------------
+Started GET "/?address=Mountain+View%2C+CA" for 127.0.0.1 at 2026-06-16 15:24:53 +0530
+Processing by ForecastController#index as HTML
+  Parameters: {"address"=>"Mountain View, CA"}
+  Rendering layout layouts/application.html.erb
+  Rendering forecast/index.html.erb within layouts/application
+  Rendered forecast/index.html.erb within layouts/application (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.2ms | GC: 0.0ms)
+Completed 200 OK in 0ms (Views: 0.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------------------------
+ForecastControllerTest: test_should_render_flash_alert_when_ApiError_is_raised
+------------------------------------------------------------------------------
+Started GET "/?address=San+Francisco" for 127.0.0.1 at 2026-06-16 15:24:53 +0530
+Processing by ForecastController#index as HTML
+  Parameters: {"address"=>"San Francisco"}
+  Rendering layout layouts/application.html.erb
+  Rendering forecast/index.html.erb within layouts/application
+  Rendered forecast/index.html.erb within layouts/application (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.2ms | GC: 0.0ms)
+Completed 200 OK in 0ms (Views: 0.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------------------------------
+WeatherServiceTest: test_raises_error_when_Weather_API_responds_with_an_error_status
+------------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-----------------------------------------------------------
+WeatherServiceTest: test_raises_error_when_address_is_blank
+-----------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+--------------------------------------------------------------------------------------------
+WeatherServiceTest: test_successfully_geocodes,_fetches_weather_data,_and_caches_by_zip_code
+--------------------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+----------------------------------------------------------------------------------------------
+WeatherServiceTest: test_falls_back_to_caching_by_rounded_coordinates_when_zip_code_is_missing
+----------------------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------------------------------------------
+WeatherServiceTest: test_raises_error_when_address_cannot_be_resolved_by_geocoder
+---------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------------------------------
+WeatherServiceTest: test_raises_error_when_Weather_API_responds_with_an_error_status
+------------------------------------------------------------------------------------
+Weather API request failed: Weather API returned response code 500
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+----------------------------------------------------------------------------------------------
+WeatherServiceTest: test_falls_back_to_caching_by_rounded_coordinates_when_zip_code_is_missing
+----------------------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-----------------------------------------------------------
+WeatherServiceTest: test_raises_error_when_address_is_blank
+-----------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------------------------------------------
+WeatherServiceTest: test_raises_error_when_address_cannot_be_resolved_by_geocoder
+---------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+--------------------------------------------------------------------------------------------
+WeatherServiceTest: test_successfully_geocodes,_fetches_weather_data,_and_caches_by_zip_code
+--------------------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------------------------------------------------
+ForecastControllerTest: test_should_retrieve_weather_and_show_dashboard_on_valid_search
+---------------------------------------------------------------------------------------
+Started GET "/?address=Mountain+View%2C+CA" for 127.0.0.1 at 2026-06-16 15:25:54 +0530
+Processing by ForecastController#index as HTML
+  Parameters: {"address"=>"Mountain View, CA"}
+  Rendering layout layouts/application.html.erb
+  Rendering forecast/index.html.erb within layouts/application
+  Rendered forecast/index.html.erb within layouts/application (Duration: 1.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.2ms | GC: 0.0ms)
+Completed 200 OK in 7ms (Views: 4.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------------------------------
+ForecastControllerTest: test_should_render_flash_alert_when_GeocodingError_is_raised
+------------------------------------------------------------------------------------
+Started GET "/?address=Unknown+Place" for 127.0.0.1 at 2026-06-16 15:25:54 +0530
+Processing by ForecastController#index as HTML
+  Parameters: {"address"=>"Unknown Place"}
+  Rendering layout layouts/application.html.erb
+  Rendering forecast/index.html.erb within layouts/application
+  Rendered forecast/index.html.erb within layouts/application (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.2ms | GC: 0.0ms)
+Completed 200 OK in 0ms (Views: 0.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------------------------
+ForecastControllerTest: test_should_get_index_with_search_input
+---------------------------------------------------------------
+Started GET "/" for 127.0.0.1 at 2026-06-16 15:25:54 +0530
+Processing by ForecastController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering forecast/index.html.erb within layouts/application
+  Rendered forecast/index.html.erb within layouts/application (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.2ms | GC: 0.0ms)
+Completed 200 OK in 0ms (Views: 0.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------------------------
+ForecastControllerTest: test_should_render_flash_alert_when_ApiError_is_raised
+------------------------------------------------------------------------------
+Started GET "/?address=San+Francisco" for 127.0.0.1 at 2026-06-16 15:25:54 +0530
+Processing by ForecastController#index as HTML
+  Parameters: {"address"=>"San Francisco"}
+  Rendering layout layouts/application.html.erb
+  Rendering forecast/index.html.erb within layouts/application
+  Rendered forecast/index.html.erb within layouts/application (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.2ms | GC: 0.0ms)
+Completed 200 OK in 0ms (Views: 0.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-----------------------------------------------------------
+WeatherServiceTest: test_raises_error_when_address_is_blank
+-----------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+--------------------------------------------------------------------------------------------
+WeatherServiceTest: test_successfully_geocodes,_fetches_weather_data,_and_caches_by_zip_code
+--------------------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------------------------------------------
+WeatherServiceTest: test_raises_error_when_address_cannot_be_resolved_by_geocoder
+---------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------------------------------
+WeatherServiceTest: test_raises_error_when_Weather_API_responds_with_an_error_status
+------------------------------------------------------------------------------------
+Weather API request failed: Weather API returned response code 500
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+----------------------------------------------------------------------------------------------
+WeatherServiceTest: test_falls_back_to_caching_by_rounded_coordinates_when_zip_code_is_missing
+----------------------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------------------------------
+ForecastControllerTest: test_should_render_flash_alert_when_GeocodingError_is_raised
+------------------------------------------------------------------------------------
+Started GET "/?address=Unknown+Place" for 127.0.0.1 at 2026-06-16 16:28:46 +0530
+Processing by ForecastController#index as HTML
+  Parameters: {"address"=>"Unknown Place"}
+  Rendering layout layouts/application.html.erb
+  Rendering forecast/index.html.erb within layouts/application
+  Rendered forecast/index.html.erb within layouts/application (Duration: 0.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.4ms | GC: 0.0ms)
+Completed 200 OK in 10ms (Views: 5.6ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------------------------------------------------
+ForecastControllerTest: test_should_retrieve_weather_and_show_dashboard_on_valid_search
+---------------------------------------------------------------------------------------
+Started GET "/?address=Mountain+View%2C+CA" for 127.0.0.1 at 2026-06-16 16:28:46 +0530
+Processing by ForecastController#index as HTML
+  Parameters: {"address"=>"Mountain View, CA"}
+  Rendering layout layouts/application.html.erb
+  Rendering forecast/index.html.erb within layouts/application
+  Rendered forecast/index.html.erb within layouts/application (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.4ms | GC: 0.0ms)
+Completed 200 OK in 7ms (Views: 6.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 6.1ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------------------------
+ForecastControllerTest: test_should_render_flash_alert_when_ApiError_is_raised
+------------------------------------------------------------------------------
+Started GET "/?address=San+Francisco" for 127.0.0.1 at 2026-06-16 16:28:46 +0530
+Processing by ForecastController#index as HTML
+  Parameters: {"address"=>"San Francisco"}
+  Rendering layout layouts/application.html.erb
+  Rendering forecast/index.html.erb within layouts/application
+  Rendered forecast/index.html.erb within layouts/application (Duration: 0.5ms | GC: 0.4ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.6ms | GC: 0.4ms)
+Completed 200 OK in 1ms (Views: 0.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.4ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------------------------
+ForecastControllerTest: test_should_get_index_with_search_input
+---------------------------------------------------------------
+Started GET "/" for 127.0.0.1 at 2026-06-16 16:28:46 +0530
+Processing by ForecastController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering forecast/index.html.erb within layouts/application
+  Rendered forecast/index.html.erb within layouts/application (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.2ms | GC: 0.0ms)
+Completed 200 OK in 0ms (Views: 0.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
